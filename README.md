@@ -4,7 +4,7 @@ A deep learning web app with two tools:
 
 | Tool | What it does | Deep learning model |
 |---|---|---|
-| **Real or AI?** | Says whether an image is a real photo or made by AI | Custom **CNN** (3 conv blocks) trained on **CIFAKE** (100,000 training images) |
+| **Real or AI?** | Says whether an image is a real photo or made by AI | **EfficientNetB0** (ImageNet) fine-tuned with **transfer learning** on real photos vs Midjourney / DALL·E / Stable Diffusion / Nano Banana Pro images |
 | **Rupee Note Reader** | Reads a Pakistani note (Rs 10 to 5000) and **speaks the value** in English or Urdu | **MobileNetV2** (Microsoft BankNote-Net) used for **transfer learning**, plus a neural classifier and an open-set check |
 
 The app supports English and Urdu, lets users upload a photo or use the camera, and includes a Model Results page.
@@ -77,15 +77,18 @@ To change the name or any text, edit `translations.py`.
 ## Results
 
 - **Rupee Note Reader:** 98.7% test accuracy on 223 unseen photos (7 classes). It also correctly rejects 95.5% of 23,695 foreign banknotes with a "not a Pakistani note" message.
-- **Real or AI:** the results appear in the app's *Model Results* page after Step 1. For comparison, the original CIFAKE paper reports about 93% with its CNN.
+- **Real or AI (v2):** the results appear in the app's *Model Results* page after Step 1.
+- **Real or AI (v1, CIFAKE CNN):** 95.6% on CIFAKE's own test set, but it failed on modern internet images because of dataset bias (CIFAKE's real photos are old and blurry, its AI images come from one older generator). v2 was built to fix this.
 
 ## Honest limitations
 
 - No model is 100% accurate. The app shows **"Not sure"** instead of guessing when confidence is low.
-- The AI detector learned from 32×32-pixel images, so it works best on small, simple images like the samples. The newest AI generators can fool it.
+- The AI detector can still be fooled by brand-new AI generators, screenshots, or heavily edited images.
 - The rupee reader works best with one note, good light, and the note filling most of the photo.
 
 ## Credits
 
-- CIFAKE dataset: Bird, J.J. & Lotfi, A. (2023), *CIFAKE: Image Classification and Explainable Identification of AI-Generated Synthetic Images*.
+- Real vs AI dataset: julienlucas/midjourney-dalle-sd-nanobananapro-dataset (Hugging Face, MIT license).
+- CIFAKE dataset (v1 model): Bird, J.J. & Lotfi, A. (2023), *CIFAKE: Image Classification and Explainable Identification of AI-Generated Synthetic Images*.
+- EfficientNet: Tan, M. & Le, Q. (2019), *EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks*.
 - BankNote-Net: Oviedo et al., Microsoft AI for Good (2022), CDLA-Permissive-2.0 license.

@@ -66,8 +66,8 @@ T = {
     "use_sample": {"en": "Use this", "ur": "یہ استعمال کریں"},
     # ---------- AI page ----------
     "ai_page_sub": {
-        "en": "A Convolutional Neural Network trained on 100,000 real and AI-generated images.",
-        "ur": "ایک کنوولوشنل نیورل نیٹ ورک جسے ایک لاکھ اصلی اور اے آئی تصاویر پر تربیت دی گئی۔",
+        "en": "Transfer learning: EfficientNetB0 fine-tuned on real photos vs images from Midjourney, DALL·E, Stable Diffusion and Nano Banana Pro.",
+        "ur": "ٹرانسفر لرننگ: ایفیشنٹ نیٹ بی زیرو کو اصلی تصاویر اور مڈجرنی، ڈال-ای، اسٹیبل ڈفیوژن اور نینو بنانا پرو کی تصاویر پر تربیت دی گئی۔",
     },
     "verdict_real": {"en": "Real photo", "ur": "اصلی تصویر"},
     "verdict_fake": {"en": "AI-generated", "ur": "اے آئی سے بنی ہوئی"},
@@ -85,8 +85,8 @@ T = {
         "ur": "اشارے ملے جلے ہیں، اس لیے ماڈل اندازہ نہیں لگائے گا۔ کوئی اور تصویر آزمائیں۔",
     },
     "ai_meter": {"en": "Chance it is AI-made", "ur": "اے آئی سے بننے کا امکان"},
-    "ai_tip_1": {"en": "Works best on small, simple pictures like the samples.", "ur": "نمونوں جیسی چھوٹی اور سادہ تصاویر پر بہترین کام کرتا ہے۔"},
-    "ai_tip_2": {"en": "Every image is shrunk to 32×32 pixels before the CNN sees it.", "ur": "سی این این کو دکھانے سے پہلے ہر تصویر 32×32 پکسلز کی کر دی جاتی ہے۔"},
+    "ai_tip_1": {"en": "Use the original image file — screenshots and heavy editing make it harder.", "ur": "اصل تصویر استعمال کریں — اسکرین شاٹ اور زیادہ ایڈیٹنگ سے مشکل ہوتی ہے۔"},
+    "ai_tip_2": {"en": "Every image is resized to 224×224 pixels before the network sees it.", "ur": "نیٹ ورک کو دکھانے سے پہلے ہر تصویر 224×224 پکسلز کی کر دی جاتی ہے۔"},
     "ai_tip_3": {"en": "Brand-new AI generators can sometimes fool it.", "ur": "بالکل نئے اے آئی جنریٹرز کبھی کبھار اسے دھوکہ دے سکتے ہیں۔"},
     "samples_hint": {"en": "Test images the model has never seen:", "ur": "وہ ٹیسٹ تصاویر جو ماڈل نے پہلے کبھی نہیں دیکھیں:"},
     "sample_real": {"en": "Real", "ur": "اصلی"},

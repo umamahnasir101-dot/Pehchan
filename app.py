@@ -80,8 +80,19 @@ def open_image(data) -> Image.Image:
 
 
 def predict_ai(img: Image.Image) -> float:
-    """Returns probability that the image is AI-generated."""
-    x = np.asarray(img.resize((32, 32), Image.Resampling.LANCZOS), dtype=np.float32)  # 0-255, model rescales
+    """Returns probability that the image is AI-generated.
+
+    v2 model (224x224, EfficientNetB0): resize to 256x256, centre-crop 224 (same as training).
+    v1 model (32x32 CNN): resize straight to 32x32.
+    """
+    size = int(load_tflite(str(AI_MODEL)).get_input_details()[0]["shape"][1])
+    if size >= 64:
+        load = int(round(size * 256 / 224))
+        big = np.asarray(img.resize((load, load), Image.Resampling.BILINEAR, reducing_gap=3.0), dtype=np.float32)
+        off = (load - size) // 2
+        x = big[off:off + size, off:off + size, :]
+    else:
+        x = np.asarray(img.resize((size, size), Image.Resampling.LANCZOS), dtype=np.float32)
     flipped = x[:, ::-1, :]
     probs = run_tflite(AI_MODEL, np.stack([x, flipped])).ravel()  # test-time augmentation
     return float(probs.mean())
