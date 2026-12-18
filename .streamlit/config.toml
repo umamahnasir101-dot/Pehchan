@@ -1,0 +1,13 @@
+# Colours here should match the active palette in design.py
+[theme]
+base = "light"
+primaryColor = "#56653A"
+backgroundColor = "#EFE8D8"
+secondaryBackgroundColor = "#FBF7EE"
+textColor = "#282C1E"
+
+[server]
+maxUploadSize = 20
+
+[browser]
+gatherUsageStats = false
