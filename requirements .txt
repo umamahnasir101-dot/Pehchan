@@ -1,0 +1,5 @@
+streamlit==1.68.0
+ai-edge-litert==2.5.0
+numpy
+pillow
+gtts
