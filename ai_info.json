@@ -1,0 +1,28 @@
+{
+  "test_accuracy": 0.8855,
+  "roc_auc": 0.95021,
+  "precision_fake": 0.9036649214659686,
+  "recall_fake": 0.863,
+  "precision_real": 0.8688995215311005,
+  "recall_real": 0.908,
+  "confusion_matrix": [
+    [
+      908,
+      92
+    ],
+    [
+      137,
+      863
+    ]
+  ],
+  "n_train": 9626,
+  "n_val": 1069,
+  "n_test": 2000,
+  "epochs_trained": 14,
+  "params": 4050852,
+  "data_source": "julienlucas/midjourney-dalle-sd-nanobananapro-dataset",
+  "model": "EfficientNetB0 (ImageNet) fine-tuned",
+  "version": 2,
+  "output_meaning": "sigmoid output = probability image is AI-generated",
+  "input": "224x224 RGB, pixel values 0-255 (resize to 256x256, centre-crop 224)"
+}
